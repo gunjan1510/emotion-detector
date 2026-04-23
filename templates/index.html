@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentient | AI Emotion Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-blobs"></div>
+    
+    <div class="container">
+        <header>
+            <h1 class="logo">SENTIENT<span>.AI</span></h1>
+            <p class="subtitle">Experience real-time facial expression analysis with neural intelligence.</p>
+        </header>
+
+        <main class="dashboard">
+            <section class="visual-panel">
+                <div class="video-container glass">
+                    <div id="placeholder" class="placeholder">
+                        <div class="pulse-icon">📷</div>
+                        <p>Webcam Inactive</p>
+                    </div>
+                    <img id="video-feed" src="" style="display: none;">
+                    <img id="upload-preview" src="" style="display: none;">
+                    <div class="scan-line"></div>
+                </div>
+                
+                <div class="controls">
+                    <button id="toggle-webcam" class="btn btn-primary">
+                        <span class="icon">📹</span> Start Webcam
+                    </button>
+                    <div class="upload-wrapper">
+                        <label for="image-upload" class="btn btn-secondary">
+                            <span class="icon">📁</span> Upload Image
+                        </label>
+                        <input type="file" id="image-upload" accept="image/*" hidden>
+                    </div>
+                </div>
+            </section>
+
+            <aside class="analysis-panel glass">
+                <h3>Analysis Results</h3>
+                <div id="results-container" class="results-container">
+                    <div class="empty-state">
+                        <p>No data detected yet. Start the webcam or upload an image to begin.</p>
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
